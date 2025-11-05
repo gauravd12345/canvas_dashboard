@@ -38,22 +38,26 @@ def get_courses(course_ids):
 
     return courses
 
-def get_assignment_per_course(user_id, course_ids):
+def get_assignments_for_course(user_id, course_ids):
     course_id, course_name = course_ids[-3]
-    assignments = f"/users/{user_id}/courses/{course_id}/assignments"
+    assignments = {}
+    for course_id, course_name in course_ids:
+        assignments_endpoint = f"/users/{user_id}/courses/{course_id}/assignments"
 
-    response = requests.get(baseurl + assignments, headers=headers)
-    data = response.json()
+        response = requests.get(baseurl + assignments_endpoint, headers=headers)
+        data = response.json()
 
-    print(f"Assignments for {course_name}: \n")
-    for rep in data:
-        print(rep['name'])
+        at = []
+        for rep in data:
+            at.append(rep['name'])
 
+        assignments[course_name] = at
+
+    return assignments
 
 user_id, course_ids = get_course_ids()
 courses = get_courses(course_ids)
-print(courses)
-assignments = get_assignment_per_course(user_id, courses)
+assignments = get_assignments_for_course(user_id, courses)
 
 
     
